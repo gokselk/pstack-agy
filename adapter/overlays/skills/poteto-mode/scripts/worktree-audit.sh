@@ -135,9 +135,10 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 				p=${p//\\/\\\\}
 				grep_args+=(-e "$p/" -e "$p\"" -e "$p\\\\")
 			done
-			f=$(find "$brain_dir" -type f -path '*/.system_generated/logs/transcript.jsonl' -print0 2>/dev/null \
-				| xargs -0 -r grep -F -l -Z "${grep_args[@]}" 2>/dev/null \
-				| xargs -0 -r stat "${stat_fmt[@]}" 2>/dev/null | sort -rn | head -1)
+			f=$(while IFS= read -r -d '' tf; do
+				grep -F -q "${grep_args[@]}" "$tf" 2>/dev/null && stat "${stat_fmt[@]}" "$tf" 2>/dev/null
+			done < <(find "$brain_dir" -type f -path '*/.system_generated/logs/transcript.jsonl' -print0 2>/dev/null) \
+				| sort -rn | head -1)
 		fi
 		if [ -n "$f" ]; then last_ts=$(echo "$f" | awk '{print $1}')
 			last=$(fmt_day "$last_ts" 2>/dev/null); fi
