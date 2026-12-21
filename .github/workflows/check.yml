@@ -7,14 +7,27 @@ on:
 
 jobs:
   check:
-    runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/generate-agy-tree.mjs --check
-      - run: node --test tests/script-inventory.test.mjs tests/worktree-audit.test.mjs
+      - name: Check generated agy tree
+        run: node scripts/generate-agy-tree.mjs --check
+      - name: Check upstream/ is upstream's, unedited
+        run: |
+          objects=$(node -p 'Object.entries(require("./upstream/UPSTREAM.json").objects).map((entry) => entry.join(" ")).join("\n")')
+          while read -r path id; do
+            test "$(git rev-parse "HEAD:upstream/$path")" = "$id" ||
+              { echo "upstream/$path differs from its object in upstream/UPSTREAM.json. Run node scripts/sync-upstream.mjs."; exit 1; }
+          done <<< "$objects"
+      - name: Run core unit tests
+        run: node --test tests/script-inventory.test.mjs tests/worktree-audit.test.mjs tests/log-sh.test.mjs

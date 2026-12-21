@@ -25,7 +25,7 @@ const VENDORED = [
   // Its TERMS list keys the Cursor names pstack's skills use; the generator pins it.
   "scripts/generate-pstack-harness-trees.mjs",
 ];
-const ref = process.argv[2] ?? "main";
+const ref = process.argv[2] || "main";
 if (ref.startsWith("-")) throw new Error(`ref ${JSON.stringify(ref)} looks like a git option`);
 const git = (cwd, ...args) => execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
 
@@ -109,7 +109,7 @@ try {
       RECORD,
       `${JSON.stringify({ repository: "https://github.com/cursor/plugins", ref, commit, date, objects }, null, 2)}\n`,
     );
-    console.log(`upstream/ synced to cursor/plugins@${commit.slice(0, 12)} (${ref}). Run node scripts/generate-omp-tree.mjs next.`);
+    console.log(`upstream/ synced to cursor/plugins@${commit.slice(0, 12)} (${ref}). Run node scripts/generate-agy-tree.mjs next.`);
   }
 } finally {
   rmSync(tmp, { recursive: true, force: true });

@@ -22,10 +22,11 @@ export const NATIVE_BASH =
     : "/bin/bash";
 
 export function nativeBash(command, { cwd, home, env = {} } = {}) {
+  const unset = { PYTHONUTF8: undefined, PYTHONIOENCODING: undefined };
   const homeEnv = home ? { HOME: home, USERPROFILE: home } : {};
   const result = spawnSync(NATIVE_BASH, ["-c", `exec 2>&1\n${command}`], {
     cwd,
-    env: { ...process.env, ...homeEnv, ...env },
+    env: { ...process.env, ...unset, ...homeEnv, ...env },
     encoding: "utf8",
     timeout: 120_000,
   });
