@@ -1,0 +1,5 @@
+{
+  // Linux, matching CI's ubuntu-latest and Node 22 major in .github/workflows/check.yml.
+  "name": "pstack-agy",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm"
+}
