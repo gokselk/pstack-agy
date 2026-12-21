@@ -56,7 +56,9 @@ const DROPPED_SKILLS = {
   "make-bot-ui": "it builds a page whose buttons wake a Cursor Automation routine over api2.cursor.sh, and agy has no Cursor Automations",
 };
 const OVERLAYS_DIR = join(ROOT_DIRS[ADAPTER_ROOT], "overlays");
-const OVERLAYS = {};
+const OVERLAYS = {
+  "skills/poteto-mode/scripts/worktree-audit.sh": "06be04b38346ded24ce761d373726f98cd9b9737f20ec98214e88b5f08f521b8",
+};
 const PATCHES_DIR = join(ROOT_DIRS[ADAPTER_ROOT], "patches");
 const LINK = /\]\(([^)\s]+)\)/g;
 

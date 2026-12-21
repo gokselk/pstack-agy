@@ -29,9 +29,24 @@ node scripts/generate-agy-tree.mjs
 
 # Verify plugins/pstack/ is up to date (used in CI)
 node scripts/generate-agy-tree.mjs --check
+
+# Validate with agy CLI
+agy plugin validate plugins/pstack --strict
+
+# Run local unit tests (script inventory + worktree-audit overlay)
+node --test tests/script-inventory.test.mjs tests/worktree-audit.test.mjs
+
+# Run forced upstream sync test (requires network access to github.com)
+node --test tests/sync.test.mjs
+
+# Run live agy -p smoke tests against the installed plugin
+node scripts/smoke-agy.mjs
 ```
 
-## TODOs when hardening further
+## overlays and tests
 
-- Add an `agy` overlay for `skills/poteto-mode/scripts/worktree-audit.sh` that reads `<appDataDir>/brain/<conversation-id>/.system_generated/logs/transcript.jsonl` if you use worktree cleanup heavily.
-- Add an `adapter/agy.md` smoke test script grading `invoke_subagent` / `update_steps` / path usage from `transcript.jsonl`.
+- `adapter/overlays/skills/poteto-mode/scripts/worktree-audit.sh` replaces upstream's Cursor transcript lookup with Antigravity's `${AGY_APP_DATA_DIR:-$HOME/.gemini/antigravity-cli}/brain/*/.system_generated/logs/transcript.jsonl`.
+- `tests/script-inventory.test.mjs` ensures every `#!` script shipped in `plugins/pstack/` is accounted for in `tests/`.
+- `tests/worktree-audit.test.mjs` verifies `worktree-audit.sh` against a scratch git repo, merged worktrees, and a synthetic Antigravity transcript.
+- `tests/sync.test.mjs` verifies `scripts/sync-upstream.mjs` reproduces `upstream/` identically at the recorded commit.
+- `scripts/smoke-agy.mjs` grades live `agy -p` outputs for `adapter`, `poteto-mode`, `setup-pstack`, and `deslop`.

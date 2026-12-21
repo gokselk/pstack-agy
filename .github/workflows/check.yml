@@ -17,3 +17,4 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/generate-agy-tree.mjs --check
+      - run: node --test tests/script-inventory.test.mjs tests/worktree-audit.test.mjs

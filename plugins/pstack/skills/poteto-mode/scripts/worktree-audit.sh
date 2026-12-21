@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+# pstack for Antigravity (agy): replaces upstream's script, which reads Cursor
+# transcripts from ~/.cursor/projects/<slug>/agent-transcripts. Only the
+# LAST_CHAT lookup differs: it scans Antigravity transcripts under
+# ${AGY_APP_DATA_DIR:-$HOME/.gemini/antigravity-cli}/brain/*/.system_generated/logs/transcript.jsonl.
+#
 # Read-only worktree prune audit. Classifies every git worktree by size, merge
 # state, uncommitted work, remote/PR state, and the most recent chat that
 # operated in it. Emits a table sorted by size with a suggested bucket. Never
@@ -69,9 +74,10 @@ elif raw=$(gh pr list --author "@me" --state all --limit 1000 \
 fi
 [ -s "$prs" ] || echo "[]" > "$prs"
 
-# Transcripts dir: ~/.cursor/projects/<slugified-repo-path>/agent-transcripts.
-slug=$(printf '%s' "$main_wt" | sed 's#^/##; s#/#-#g')
-transcripts="$HOME/.cursor/projects/$slug/agent-transcripts"
+# Canonical path helper: on Windows Git Bash `pwd -W` gives C:/x to match agy paths.
+canonical() { (cd "$1" 2>/dev/null && { pwd -W 2>/dev/null || pwd -P; }) || printf '%s' "${1%/}"; }
+home_dir=${HOME:-${USERPROFILE:-}}
+brain_dir="${AGY_APP_DATA_DIR:-$home_dir/.gemini/antigravity-cli}/brain"
 now=$(date +%s)
 
 echo "# base: $base"
@@ -108,12 +114,31 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 		'.[] | select(.head==$b) | "#\(.number)/\(.state)"' "$prs" 2>/dev/null | head -1)
 	[ -z "$pr" ] && pr="-"
 
-	# Most recent chat whose transcript operated in this worktree. Match path
-	# followed by "/" or a quote so glint-482 does not match glint-482-r37.
+	# Most recent agy transcript that mentions this worktree path. Match path
+	# followed by "/", "\", or a quote so foo-1 does not match foo-1-extra.
 	last="-"; last_ts=0
-	if [ -d "$transcripts" ]; then
-		f=$(rg -l -e "${wt}/" -e "${wt}\"" "$transcripts" 2>/dev/null \
-			| xargs stat "${stat_fmt[@]}" 2>/dev/null | sort -rn | head -1)
+	if [ -d "$brain_dir" ]; then
+		wt_real=$(canonical "$wt")
+		spellings=("$wt" "$wt_real" "${wt_real#/private}")
+		case $wt_real in [A-Za-z]:/*) spellings+=("${wt_real//\//\\}") ;; esac
+		paths=()
+		for p in "${spellings[@]}"; do
+			p=${p//\\/\\\\}
+			paths+=(-e "$p/" -e "$p\"" -e "$p\\\\")
+		done
+		if command -v rg >/dev/null 2>&1; then
+			f=$(rg --hidden -F -l -0 -g '**/logs/transcript.jsonl' "${paths[@]}" "$brain_dir" 2>/dev/null \
+				| xargs -0 -r stat "${stat_fmt[@]}" 2>/dev/null | sort -rn | head -1)
+		else
+			grep_args=()
+			for p in "${spellings[@]}"; do
+				p=${p//\\/\\\\}
+				grep_args+=(-e "$p/" -e "$p\"" -e "$p\\\\")
+			done
+			f=$(find "$brain_dir" -type f -path '*/.system_generated/logs/transcript.jsonl' -print0 2>/dev/null \
+				| xargs -0 -r grep -F -l -Z "${grep_args[@]}" 2>/dev/null \
+				| xargs -0 -r stat "${stat_fmt[@]}" 2>/dev/null | sort -rn | head -1)
+		fi
 		if [ -n "$f" ]; then last_ts=$(echo "$f" | awk '{print $1}')
 			last=$(fmt_day "$last_ts" 2>/dev/null); fi
 	fi
