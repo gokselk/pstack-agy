@@ -21,7 +21,7 @@ Antigravity has no Cursor Automations, Bugbot, Cursor cloud agents, Cursor Proje
 | Cursor's Plan Mode | Antigravity's `/plan` slash command (user-invoked) or writing a structured plan artifact before executing. |
 | `poteto-agent`, `comment-sicko`, `subagent_type: "poteto-agent"` | `TypeName: "poteto-agent"` (or `"comment-sicko"`) natively on `invoke_subagent`. These agents are registered by the plugin; pass a distinct 2-5 word `Role` and a self-contained `Prompt`. |
 | `auto` or `inherit-parent` | Omit `Model` or pass `"inherit"`. |
-| Installing or updating pstack: `/add-plugin pstack`, Customize in the sidebar, `/plugin install` | `agy plugin install https://github.com/gokselk/pstack-agy` (or copy the plugin into `.agents/plugins/pstack/` or `~/.gemini/config/plugins/pstack/`). |
+| Installing or updating pstack: `/add-plugin pstack`, Customize in the sidebar, `/plugin install` | `agy plugin install https://github.com/gokselk/pstack-agy/tree/main/plugins/pstack` (or copy the plugin into `.agents/plugins/pstack/` or `~/.gemini/config/plugins/pstack/`). |
 | Cursor Automations: routines, `update_state` routine calls, `api2.cursor.sh/automations` webhooks, routine wakes, and `SendToUser` secret requests | Skip with the line. |
 | Bugbot | Bugbot comments on a GitHub PR are ordinary review threads; triage them with the forge command (`gh`). Skip a step that starts, waits for, or configures Bugbot when the PR has no Bugbot check or comment. |
 | Cursor cloud agents, Cursor Projects and their Project workers | `environment: "cloud"` maps to `Workspace: "branch"` or `"share"` on `invoke_subagent`. Skip steps that depend on Cursor's cloud agent dashboard or Project UI. |

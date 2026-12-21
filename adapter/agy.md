@@ -76,7 +76,7 @@ Antigravity loads rules from `~/.gemini/config/rules/` (global) and `.agents/rul
 | --- | --- |
 | `~/.cursor/plugins/`, `.cursor-plugin/plugin.json` | `~/.gemini/config/plugins/pstack/` (global) or `.agents/plugins/pstack/` (workspace), with `plugin.json` at the plugin root. |
 | `.cursor/rules/*.mdc`, always-applied rules | `AGENTS.md`, `GEMINI.md`, `.agents/rules/*.md` (workspace), or `~/.gemini/config/rules/*.md` (global). |
-| Installing or updating pstack: `/add-plugin pstack`, Customize in the sidebar, `/plugin install` | `agy plugin install https://github.com/gokselk/pstack-agy` (or copy the plugin into `.agents/plugins/pstack/` or `~/.gemini/config/plugins/pstack/`). |
+| Installing or updating pstack: `/add-plugin pstack`, Customize in the sidebar, `/plugin install` | `agy plugin install https://github.com/gokselk/pstack-agy/tree/main/plugins/pstack` (or copy the plugin into `.agents/plugins/pstack/` or `~/.gemini/config/plugins/pstack/`). |
 | `https://github.com/cursor/plugins/blob/main/pstack/<path>` | `<pstack>/<path>` when that file exists locally. Read the local copy with `read_file` and never fetch it. |
 | Transcripts in `~/.cursor/projects/<slug>/agent-transcripts/` | Antigravity stores conversation transcripts at `<appDataDir>/brain/<conversation-id>/.system_generated/logs/transcript.jsonl` (compact) and `transcript_full.jsonl`. Start with `transcript.jsonl` and only inspect `transcript_full.jsonl` lines marked `truncated_fields`. Do not scan unrelated conversations unless the user asks. |
 

@@ -1,6 +1,6 @@
 # The pstack guide
 
-> **In Antigravity (`agy`).** Install pstack with `agy plugin install https://github.com/gokselk/pstack-agy` (or place the generated `plugins/pstack/` folder in `.agents/plugins/pstack/` or `~/.gemini/config/plugins/pstack/`). Invoke skills in these docs as `/pstack:<name>`, such as `/pstack:setup-pstack` or `/pstack:poteto-mode`. `setup-pstack` writes its model rule to `~/.gemini/config/rules/pstack-models.md`. Steps that need a Cursor-only feature are skipped in `agy`. Those features are Custom Modes, cloud agents and Projects, and automations, including the benny pack. The `pstack-agy-adapter` skill maps the rest.
+> **In Antigravity (`agy`).** Install pstack with `agy plugin install https://github.com/gokselk/pstack-agy/tree/main/plugins/pstack` (or place the generated `plugins/pstack/` folder in `.agents/plugins/pstack/` or `~/.gemini/config/plugins/pstack/`). Invoke skills in these docs as `/pstack:<name>`, such as `/pstack:setup-pstack` or `/pstack:poteto-mode`. `setup-pstack` writes its model rule to `~/.gemini/config/rules/pstack-models.md`. Steps that need a Cursor-only feature are skipped in `agy`. Those features are Custom Modes, cloud agents and Projects, and automations, including the benny pack. The `pstack-agy-adapter` skill maps the rest.
 
 pstack works best when you stop micromanaging the agent. You describe what you want and how you'll know it's done. `/poteto-mode` picks the playbook, runs the other skills as the steps need them, and shows you the evidence. This guide teaches that habit with realistic prompts.
 

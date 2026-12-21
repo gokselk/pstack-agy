@@ -1,6 +1,6 @@
 # pstack
 
-> **In Antigravity (`agy`).** Install pstack with `agy plugin install https://github.com/gokselk/pstack-agy` (or place the generated `plugins/pstack/` folder in `.agents/plugins/pstack/` or `~/.gemini/config/plugins/pstack/`). Invoke skills in these docs as `/pstack:<name>`, such as `/pstack:setup-pstack` or `/pstack:poteto-mode`. `setup-pstack` writes its model rule to `~/.gemini/config/rules/pstack-models.md`. Steps that need a Cursor-only feature are skipped in `agy`. Those features are Custom Modes, cloud agents and Projects, and automations, including the benny pack. The `pstack-agy-adapter` skill maps the rest.
+> **In Antigravity (`agy`).** Install pstack with `agy plugin install https://github.com/gokselk/pstack-agy/tree/main/plugins/pstack` (or place the generated `plugins/pstack/` folder in `.agents/plugins/pstack/` or `~/.gemini/config/plugins/pstack/`). Invoke skills in these docs as `/pstack:<name>`, such as `/pstack:setup-pstack` or `/pstack:poteto-mode`. `setup-pstack` writes its model rule to `~/.gemini/config/rules/pstack-models.md`. Steps that need a Cursor-only feature are skipped in `agy`. Those features are Custom Modes, cloud agents and Projects, and automations, including the benny pack. The `pstack-agy-adapter` skill maps the rest.
 
 i'm [poteto](https://x.com/poteto). i'm not a president or ceo, but i've worked with millions of lines of code at Meta, Netflix, and Cursor. i'm also on the react core team where i help build and maintain react compiler.
 

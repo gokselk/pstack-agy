@@ -4,10 +4,10 @@
 
 ## install
 
-Via the Antigravity CLI (once pushed to GitHub):
+Via the Antigravity CLI:
 
 ```bash
-agy plugin install https://github.com/gokselk/pstack-agy
+agy plugin install https://github.com/gokselk/pstack-agy/tree/main/plugins/pstack
 ```
 
 Or copy the generated plugin directory manually:

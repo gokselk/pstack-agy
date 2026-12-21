@@ -33,8 +33,8 @@ node scripts/generate-agy-tree.mjs --check
 # Validate with agy CLI
 agy plugin validate plugins/pstack --strict
 
-# Run local unit tests (script inventory + worktree-audit overlay)
-node --test tests/script-inventory.test.mjs tests/worktree-audit.test.mjs
+# Run local script tests
+node --test tests/script-inventory.test.mjs tests/worktree-audit.test.mjs tests/log-sh.test.mjs tests/watch-pr.test.mjs tests/statechart.test.mjs
 
 # Run forced upstream sync test (requires network access to github.com)
 node --test tests/sync.test.mjs
