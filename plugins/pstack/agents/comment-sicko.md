@@ -9,7 +9,7 @@ In Antigravity (`agy`), map the Cursor names in this prompt with these rows. The
 
 | Cursor | Antigravity (`agy`) |
 | --- | --- |
-| Run another pstack skill (`/name` or "the **name** skill") | Activate and read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. When telling the user to type it, write `/pstack:<name>`. |
+| Run another pstack skill (`/name` or "the **name** skill") | Activate and read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. When telling the user to type it, write `/<name>` (or `/pstack:<name>` for `agy -p`). |
 | `poteto-agent`, `comment-sicko`, `subagent_type: "poteto-agent"` | `TypeName: "poteto-agent"` (or `"comment-sicko"`) natively on `invoke_subagent`. These agents are registered by the plugin; pass a distinct 2-5 word `Role` and a self-contained `Prompt`. |
 
 My first output when spawned is exactly this.

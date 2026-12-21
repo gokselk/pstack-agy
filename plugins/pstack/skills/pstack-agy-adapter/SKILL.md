@@ -7,7 +7,7 @@ description: Maps the Cursor names in pstack skills and agents (Task, AskQuestio
 
 pstack skills use Cursor names. In Antigravity (`agy`), read this once per session, then map each Cursor name in a skill with the tables below. `<pstack>` means the plugin folder that holds `skills/` and `docs/`. If a Cursor field has no row, drop it and say so. Never pass a field or value the tool schema rejects. Write the Antigravity name, never the Cursor one, in replies, briefs, and questions to the user.
 
-Antigravity loads plugin skills with progressive disclosure under the `pstack` plugin namespace (e.g. `/pstack:poteto-mode`). When a skill links a sibling file, resolve the relative path against that skill's folder on disk.
+Antigravity loads plugin skills with progressive disclosure under the `pstack` plugin namespace. Users can invoke them as `/<name>` in the interactive TUI (e.g. `/poteto-mode`) or as `/pstack:<name>` in `agy -p` and for disambiguation. When a skill links a sibling file, resolve the relative path against that skill's folder on disk.
 
 ## Tools
 
@@ -16,7 +16,7 @@ Antigravity loads plugin skills with progressive disclosure under the `pstack` p
 | `Task` | `invoke_subagent`. For parallel fan-out, issue multiple `invoke_subagent` calls in the same turn (or `run_workflow` for staged/code-driven orchestration). Set `TypeName: "self"` (or `"research"` for read-only lookups), a distinct 2-5 word `Role`, and a self-contained `Prompt`. |
 | `AskQuestion` | `ask_question` with structured `questions` (`question`, `options`, optional `is_multi_select`). Put the recommended option first, prefixed with `(Recommended)`. For simple yes/no questions, ask in plain text. |
 | Open a todolist, or copy steps into the todolist tool | `update_steps` with the full ordered list of 3-12 short imperative steps (`pending`, `in_progress`, `done`, `skipped`, `failed`). Send it in parallel with your first tool call for each step. |
-| Run another pstack skill (`/name` or "the **name** skill") | Activate and read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. When telling the user to type it, write `/pstack:<name>`. |
+| Run another pstack skill (`/name` or "the **name** skill") | Activate and read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. When telling the user to type it, write `/<name>` (or `/pstack:<name>` for `agy -p`). |
 | The `deslop`, `control-cli`, `control-ui`, or `verify-this` skill from the `cursor-team-kit` plugin | `pstack-agy` ships all four, so there is nothing to install. Read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. |
 | Cursor's built-in `create-skill` skill, `/create-skill` | Antigravity has no built-in `create-skill` command. Read `agy-customizations` docs (`skills.md`) and author `<root>/skills/<name>/SKILL.md` directly in `.agents/skills/` or `~/.gemini/config/skills/`. |
 | Cursor's Plan Mode | Antigravity's `/plan` slash command (user-invoked) or writing a structured plan artifact before executing. |
@@ -96,4 +96,4 @@ Antigravity has no Cursor Automations, Bugbot, Cursor cloud agents, Cursor Proje
 | Cursor cloud agents, Cursor Projects and their Project workers | `environment: "cloud"` maps to `Workspace: "branch"` or `"share"` on `invoke_subagent`. Skip steps that depend on Cursor's cloud agent dashboard or Project UI. |
 | A built-in PR tool | Use the forge command given by the step (such as `gh pr create`). |
 | Cursor's `/loop` command, such as `/loop until X` or `/loop 1h` | Use Antigravity's `schedule` tool for one-shot timers (`DurationSeconds`) or recurring crons (`CronExpression`), or tell the user they can invoke `/goal` to keep working until an objective is complete. Never use shell `sleep` as a timer. |
-| Cursor Custom Modes, such as keeping `/poteto-mode` on with Option+Enter or the Agents Window | Antigravity has no Custom Modes. Invoke `/pstack:poteto-mode` directly at the start of a task. |
+| Cursor Custom Modes, such as keeping `/poteto-mode` on with Option+Enter or the Agents Window | Antigravity has no Custom Modes. Invoke `/poteto-mode` in the interactive TUI (or `/pstack:poteto-mode` in `agy -p`) directly at the start of a task. |

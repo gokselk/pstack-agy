@@ -13,7 +13,7 @@ Set `Model` on `invoke_subagent` only when the user's `pstack-models.md` rule sp
 | Cursor | Antigravity (`agy`) |
 | --- | --- |
 | `Task` | `invoke_subagent`. For parallel fan-out, issue multiple `invoke_subagent` calls in the same turn (or `run_workflow` for staged/code-driven orchestration). Set `TypeName: "self"` (or `"research"` for read-only lookups), a distinct 2-5 word `Role`, and a self-contained `Prompt`. |
-| Run another pstack skill (`/name` or "the **name** skill") | Activate and read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. When telling the user to type it, write `/pstack:<name>`. |
+| Run another pstack skill (`/name` or "the **name** skill") | Activate and read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. When telling the user to type it, write `/<name>` (or `/pstack:<name>` for `agy -p`). |
 | `poteto-agent`, `comment-sicko`, `subagent_type: "poteto-agent"` | `TypeName: "poteto-agent"` (or `"comment-sicko"`) natively on `invoke_subagent`. These agents are registered by the plugin; pass a distinct 2-5 word `Role` and a self-contained `Prompt`. |
 | A pstack file in a `Task` brief, such as a reference prompt or a playbook | Give the resolved absolute path under `<pstack>/skills/<name>/<path>` so the subagent can open it directly with `read_file`. Tell the subagent to read `<pstack>/skills/pstack-agy-adapter/SKILL.md` first if it follows a pstack skill or reference prompt. |
 | The `Task` tool rejects the slug | Retry `invoke_subagent` with `Model: "inherit"` and note the fallback once. |

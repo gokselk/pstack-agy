@@ -11,7 +11,7 @@ In Antigravity (`agy`), map the Cursor names in this skill with these rows. The 
 | Cursor | Antigravity (`agy`) |
 | --- | --- |
 | Open a todolist, or copy steps into the todolist tool | `update_steps` with the full ordered list of 3-12 short imperative steps (`pending`, `in_progress`, `done`, `skipped`, `failed`). Send it in parallel with your first tool call for each step. |
-| Run another pstack skill (`/name` or "the **name** skill") | Activate and read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. When telling the user to type it, write `/pstack:<name>`. |
+| Run another pstack skill (`/name` or "the **name** skill") | Activate and read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. When telling the user to type it, write `/<name>` (or `/pstack:<name>` for `agy -p`). |
 
 When the task matches no playbook, design one. The deliverable before any code is the workflow itself: a sequence of phases that scales rigor to the task, runs the scientific method, and leaves a decision trail a human can audit after stepping away.
 

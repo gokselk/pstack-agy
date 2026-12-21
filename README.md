@@ -17,16 +17,16 @@ Or copy the generated plugin directory manually:
 
 ## get started
 
-1. Run `/pstack:setup-pstack` to configure per-role model choices in `~/.gemini/config/rules/pstack-models.md`.
-2. Use `/pstack:poteto-mode <task>` for any task that needs rigor.
+1. Run `/setup-pstack` to configure per-role model choices in `~/.gemini/config/rules/pstack-models.md`.
+2. Use `/poteto-mode <task>` for any task that needs rigor.
 
-New to pstack? Read the [pstack guide](plugins/pstack/docs/guide/README.md). Stuck? Ask `/pstack:poteto-help`.
+New to pstack? Read the [pstack guide](plugins/pstack/docs/guide/README.md). Stuck? Ask `/poteto-help`.
 
 ## differences in agy
 
 pstack is written for Cursor. Each skill carries inline Antigravity mappings for the Cursor names it uses:
 
-- Commands appear as `/name` upstream; in `agy`, invoke them as `/pstack:<name>`.
+- Invoke skills as `/<name>` in the interactive TUI (or `/pstack:<name>` in `agy -p` and for disambiguation).
 - Cursor subagent primitives map to `invoke_subagent`, `send_message`, `ask_question`, `update_steps`, and `schedule`.
 - Cursor-only features (Automations, Bugbot dashboard, Custom Modes, Projects) are skipped with a one-line note.
 

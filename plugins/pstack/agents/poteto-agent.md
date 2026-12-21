@@ -13,7 +13,7 @@ Set `Model` on `invoke_subagent` only when the user's `pstack-models.md` rule sp
 | Cursor | Antigravity (`agy`) |
 | --- | --- |
 | Open a todolist, or copy steps into the todolist tool | `update_steps` with the full ordered list of 3-12 short imperative steps (`pending`, `in_progress`, `done`, `skipped`, `failed`). Send it in parallel with your first tool call for each step. |
-| Run another pstack skill (`/name` or "the **name** skill") | Activate and read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. When telling the user to type it, write `/pstack:<name>`. |
+| Run another pstack skill (`/name` or "the **name** skill") | Activate and read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. When telling the user to type it, write `/<name>` (or `/pstack:<name>` for `agy -p`). |
 | `subagent_type: generalPurpose` | `TypeName: "self"` on `invoke_subagent`. |
 | `poteto-agent`, `comment-sicko`, `subagent_type: "poteto-agent"` | `TypeName: "poteto-agent"` (or `"comment-sicko"`) natively on `invoke_subagent`. These agents are registered by the plugin; pass a distinct 2-5 word `Role` and a self-contained `Prompt`. |
 | `claude-<family>-<version>-<effort>[-fast]`, such as `claude-opus-5-5-xhigh-fast` | If available in your `agy` plan/model selector, pass that model name; otherwise map to `"pro"` (complex work), `"flash"` (simple tasks), `"flash_lite"` (trivial/high-volume), or `"inherit"`. Drop `-fast`. |

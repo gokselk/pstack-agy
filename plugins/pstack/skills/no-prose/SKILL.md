@@ -14,7 +14,7 @@ Set `Model` on `invoke_subagent` only when the user's `pstack-models.md` rule sp
 
 | Cursor | Antigravity (`agy`) |
 | --- | --- |
-| Run another pstack skill (`/name` or "the **name** skill") | Activate and read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. When telling the user to type it, write `/pstack:<name>`. |
+| Run another pstack skill (`/name` or "the **name** skill") | Activate and read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. When telling the user to type it, write `/<name>` (or `/pstack:<name>` for `agy -p`). |
 | `claude-<family>-<version>-<effort>[-fast]`, such as `claude-opus-5-5-xhigh-fast` | If available in your `agy` plan/model selector, pass that model name; otherwise map to `"pro"` (complex work), `"flash"` (simple tasks), `"flash_lite"` (trivial/high-volume), or `"inherit"`. Drop `-fast`. |
 | The `pstack-models.mdc` rule, `~/.cursor/rules/pstack-models.mdc` | `~/.gemini/config/rules/pstack-models.md` (or a workspace `.agents/rules/pstack-models.md`). Values are `agy` `Model` values (`inherit`, `pro`, `flash`, `flash_lite`, or explicit display names). If the file or role line is missing, default to `inherit`. |
 | `~/.cursor/rules/pstack-models.mdc` | `~/.gemini/config/rules/pstack-models.md` |

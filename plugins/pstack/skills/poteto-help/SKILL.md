@@ -15,7 +15,7 @@ Antigravity has no Cursor Automations, Bugbot, Cursor cloud agents, Cursor Proje
 | Cursor | Antigravity (`agy`) |
 | --- | --- |
 | Open a todolist, or copy steps into the todolist tool | `update_steps` with the full ordered list of 3-12 short imperative steps (`pending`, `in_progress`, `done`, `skipped`, `failed`). Send it in parallel with your first tool call for each step. |
-| Run another pstack skill (`/name` or "the **name** skill") | Activate and read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. When telling the user to type it, write `/pstack:<name>`. |
+| Run another pstack skill (`/name` or "the **name** skill") | Activate and read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. When telling the user to type it, write `/<name>` (or `/pstack:<name>` for `agy -p`). |
 | The `deslop`, `control-cli`, `control-ui`, or `verify-this` skill from the `cursor-team-kit` plugin | `pstack-agy` ships all four, so there is nothing to install. Read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. |
 | Cursor's built-in `create-skill` skill, `/create-skill` | Antigravity has no built-in `create-skill` command. Read `agy-customizations` docs (`skills.md`) and author `<root>/skills/<name>/SKILL.md` directly in `.agents/skills/` or `~/.gemini/config/skills/`. |
 | Cursor's Plan Mode | Antigravity's `/plan` slash command (user-invoked) or writing a structured plan artifact before executing. |
@@ -27,7 +27,7 @@ Antigravity has no Cursor Automations, Bugbot, Cursor cloud agents, Cursor Proje
 | Cursor cloud agents, Cursor Projects and their Project workers | `environment: "cloud"` maps to `Workspace: "branch"` or `"share"` on `invoke_subagent`. Skip steps that depend on Cursor's cloud agent dashboard or Project UI. |
 | A built-in PR tool | Use the forge command given by the step (such as `gh pr create`). |
 | Cursor's `/loop` command, such as `/loop until X` or `/loop 1h` | Use Antigravity's `schedule` tool for one-shot timers (`DurationSeconds`) or recurring crons (`CronExpression`), or tell the user they can invoke `/goal` to keep working until an objective is complete. Never use shell `sleep` as a timer. |
-| Cursor Custom Modes, such as keeping `/poteto-mode` on with Option+Enter or the Agents Window | Antigravity has no Custom Modes. Invoke `/pstack:poteto-mode` directly at the start of a task. |
+| Cursor Custom Modes, such as keeping `/poteto-mode` on with Option+Enter or the Agents Window | Antigravity has no Custom Modes. Invoke `/poteto-mode` in the interactive TUI (or `/pstack:poteto-mode` in `agy -p`) directly at the start of a task. |
 
 Answer the user's question about pstack, hand them a prompt they can send, and link the file the answer came from. For a help question, don't start the work. The user asked how, and a pstack run spends real tokens, so let them send the prompt.
 

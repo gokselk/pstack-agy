@@ -11,7 +11,7 @@ In Antigravity (`agy`), map the Cursor names in this skill with these rows. The 
 | Cursor | Antigravity (`agy`) |
 | --- | --- |
 | `AskQuestion` | `ask_question` with structured `questions` (`question`, `options`, optional `is_multi_select`). Put the recommended option first, prefixed with `(Recommended)`. For simple yes/no questions, ask in plain text. |
-| Run another pstack skill (`/name` or "the **name** skill") | Activate and read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. When telling the user to type it, write `/pstack:<name>`. |
+| Run another pstack skill (`/name` or "the **name** skill") | Activate and read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. When telling the user to type it, write `/<name>` (or `/pstack:<name>` for `agy -p`). |
 | Cursor's built-in `create-skill` skill, `/create-skill` | Antigravity has no built-in `create-skill` command. Read `agy-customizations` docs (`skills.md`) and author `<root>/skills/<name>/SKILL.md` directly in `.agents/skills/` or `~/.gemini/config/skills/`. |
 | Transcripts in `~/.cursor/projects/<slug>/agent-transcripts/` | Antigravity stores conversation transcripts at `<appDataDir>/brain/<conversation-id>/.system_generated/logs/transcript.jsonl` (compact) and `transcript_full.jsonl`. Start with `transcript.jsonl` and only inspect `transcript_full.jsonl` lines marked `truncated_fields`. Do not scan unrelated conversations unless the user asks. |
 

@@ -16,7 +16,7 @@ Antigravity has no Cursor Automations, Bugbot, Cursor cloud agents, Cursor Proje
 | --- | --- |
 | `Task` | `invoke_subagent`. For parallel fan-out, issue multiple `invoke_subagent` calls in the same turn (or `run_workflow` for staged/code-driven orchestration). Set `TypeName: "self"` (or `"research"` for read-only lookups), a distinct 2-5 word `Role`, and a self-contained `Prompt`. |
 | Open a todolist, or copy steps into the todolist tool | `update_steps` with the full ordered list of 3-12 short imperative steps (`pending`, `in_progress`, `done`, `skipped`, `failed`). Send it in parallel with your first tool call for each step. |
-| Run another pstack skill (`/name` or "the **name** skill") | Activate and read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. When telling the user to type it, write `/pstack:<name>`. |
+| Run another pstack skill (`/name` or "the **name** skill") | Activate and read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. When telling the user to type it, write `/<name>` (or `/pstack:<name>` for `agy -p`). |
 | `subagent_type: generalPurpose` | `TypeName: "self"` on `invoke_subagent`. |
 | `environment: "cloud"` | `Workspace: "branch"` (isolated clone) or `Workspace: "share"` (shared repo storage) on `invoke_subagent`. Tell the worker which branch or commit to check out. |
 | `environment: "local"` | Omit `Workspace` (defaults to `"inherit"`). |

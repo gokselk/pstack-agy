@@ -19,7 +19,7 @@ Antigravity has no Cursor Automations, Bugbot, Cursor cloud agents, Cursor Proje
 | `Task` | `invoke_subagent`. For parallel fan-out, issue multiple `invoke_subagent` calls in the same turn (or `run_workflow` for staged/code-driven orchestration). Set `TypeName: "self"` (or `"research"` for read-only lookups), a distinct 2-5 word `Role`, and a self-contained `Prompt`. |
 | `AskQuestion` | `ask_question` with structured `questions` (`question`, `options`, optional `is_multi_select`). Put the recommended option first, prefixed with `(Recommended)`. For simple yes/no questions, ask in plain text. |
 | Open a todolist, or copy steps into the todolist tool | `update_steps` with the full ordered list of 3-12 short imperative steps (`pending`, `in_progress`, `done`, `skipped`, `failed`). Send it in parallel with your first tool call for each step. |
-| Run another pstack skill (`/name` or "the **name** skill") | Activate and read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. When telling the user to type it, write `/pstack:<name>`. |
+| Run another pstack skill (`/name` or "the **name** skill") | Activate and read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. When telling the user to type it, write `/<name>` (or `/pstack:<name>` for `agy -p`). |
 | The `deslop`, `control-cli`, `control-ui`, or `verify-this` skill from the `cursor-team-kit` plugin | `pstack-agy` ships all four, so there is nothing to install. Read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. |
 | Cursor's built-in `create-skill` skill, `/create-skill` | Antigravity has no built-in `create-skill` command. Read `agy-customizations` docs (`skills.md`) and author `<root>/skills/<name>/SKILL.md` directly in `.agents/skills/` or `~/.gemini/config/skills/`. |
 | The sidebar's pinned chats and active chats | Antigravity CLI has no pinned-chat sidebar. Ask the user which conversations matter. Check recent local transcripts under `<appDataDir>/brain/` only if the user asks. |
@@ -38,7 +38,7 @@ Antigravity has no Cursor Automations, Bugbot, Cursor cloud agents, Cursor Proje
 | Cursor cloud agents, Cursor Projects and their Project workers | `environment: "cloud"` maps to `Workspace: "branch"` or `"share"` on `invoke_subagent`. Skip steps that depend on Cursor's cloud agent dashboard or Project UI. |
 | A built-in PR tool | Use the forge command given by the step (such as `gh pr create`). |
 | Cursor's `/loop` command, such as `/loop until X` or `/loop 1h` | Use Antigravity's `schedule` tool for one-shot timers (`DurationSeconds`) or recurring crons (`CronExpression`), or tell the user they can invoke `/goal` to keep working until an objective is complete. Never use shell `sleep` as a timer. |
-| Cursor Custom Modes, such as keeping `/poteto-mode` on with Option+Enter or the Agents Window | Antigravity has no Custom Modes. Invoke `/pstack:poteto-mode` directly at the start of a task. |
+| Cursor Custom Modes, such as keeping `/poteto-mode` on with Option+Enter or the Agents Window | Antigravity has no Custom Modes. Invoke `/poteto-mode` in the interactive TUI (or `/pstack:poteto-mode` in `agy -p`) directly at the start of a task. |
 
 Bundled skills live at `../<name>/SKILL.md` from this file, so put this file's absolute path in every `poteto-agent` prompt.
 

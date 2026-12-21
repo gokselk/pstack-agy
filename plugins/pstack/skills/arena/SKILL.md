@@ -14,7 +14,7 @@ Set `Model` on `invoke_subagent` only when the user's `pstack-models.md` rule sp
 | --- | --- |
 | `Task` | `invoke_subagent`. For parallel fan-out, issue multiple `invoke_subagent` calls in the same turn (or `run_workflow` for staged/code-driven orchestration). Set `TypeName: "self"` (or `"research"` for read-only lookups), a distinct 2-5 word `Role`, and a self-contained `Prompt`. |
 | Open a todolist, or copy steps into the todolist tool | `update_steps` with the full ordered list of 3-12 short imperative steps (`pending`, `in_progress`, `done`, `skipped`, `failed`). Send it in parallel with your first tool call for each step. |
-| Run another pstack skill (`/name` or "the **name** skill") | Activate and read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. When telling the user to type it, write `/pstack:<name>`. |
+| Run another pstack skill (`/name` or "the **name** skill") | Activate and read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. When telling the user to type it, write `/<name>` (or `/pstack:<name>` for `agy -p`). |
 | `subagent_type: generalPurpose` | `TypeName: "self"` on `invoke_subagent`. |
 | `readonly: true` | `TypeName: "research"` on `invoke_subagent`, and state "read-only: do not edit, write, or commit files" in `Prompt`. Verify `git status` afterward if needed. |
 | `run_in_background: true` | Omit. `invoke_subagent` always runs in the background and notifies you automatically when it finishes or replies—do not poll. |

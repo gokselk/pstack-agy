@@ -10,7 +10,7 @@ In Antigravity (`agy`), map the Cursor names in this skill with these rows. The 
 
 | Cursor | Antigravity (`agy`) |
 | --- | --- |
-| Run another pstack skill (`/name` or "the **name** skill") | Activate and read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. When telling the user to type it, write `/pstack:<name>`. |
+| Run another pstack skill (`/name` or "the **name** skill") | Activate and read `<pstack>/skills/<name>/SKILL.md` with `read_file` and follow it. When telling the user to type it, write `/<name>` (or `/pstack:<name>` for `agy -p`). |
 
 Make the compiler reject impossible states, mismatched primitives, and unhandled variants.
 
