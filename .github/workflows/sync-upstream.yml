@@ -31,12 +31,12 @@ jobs:
       ISSUE_TITLE: Upstream sync failing
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26
       - name: Sync upstream/
         env:
           REF: ${{ inputs.ref || 'main' }}
